@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
+import { Analytics } from '@vercel/analytics/react'
 import { AnalysisProvider } from './lib/AnalysisContext'
 import ClickBurst from './components/ClickBurst'
 import PixelMorph from './components/PixelMorph'
@@ -57,6 +58,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        <Analytics />
       </AnalysisProvider>
     </MotionConfig>
   )
